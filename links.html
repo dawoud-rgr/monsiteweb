@@ -3,32 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <title>Must read</title>
-    <style>
+  <style>
+    :root {
+      --primary: #1a1a1a;        /* Deep charcoal / near-black */
+      --primary-dark: #000000;   /* Pure black */
+      --bg: #fafafa;             /* Soft off-white */
+      --card-bg: #ffffff;        /* Crisp white */
+      --text: #262626;           /* Dark slate grey text */
+      --muted: #595959;          /* Medium grey for secondary text */
+      --accent-bg: #ededed;      /* Light grey for header */
+      --nav-bg: #f5f5f5;         /* Subtle light grey for nav bar */
+      --hover-bg: #d4d4d4;       /* Medium-light grey on hover */
+      --border: #cccccc;         /* Neutral grey border */
+    }
+
     body {
-      background: #fdfdfd;
-      color: #222222;
+      background: var(--bg);
+      color: var(--text);
       font-family: Arial, sans-serif;
       margin: 0;
       padding: 0;
+      line-height: 1.6;
     }
 
     header {
-      background: #e4f9f9;
+      background: var(--accent-bg);
       padding: 20px;
       text-align: center;
-      color: #222222;
-      border-bottom: 2px solid #1B3C95;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--primary);
     }
 
     nav {
-      background: #f1fcfc;
+      background: var(--nav-bg);
       text-align: center;
       padding: 12px 0;
-      border-bottom: 1px solid #76E4E6;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-top: 15px;
     }
 
     nav a {
-      color: #1B3C95;
+      color: var(--primary);
       text-decoration: none;
       font-weight: 700;
       padding: 10px 18px;
@@ -38,18 +54,19 @@
     }
 
     nav a:hover {
-      background-color: #76E4E6;
-      color: #1B3C95;
+      background-color: var(--hover-bg);
+      color: var(--primary-dark);
       text-decoration: underline;
     }
 
     main {
       max-width: 900px;
       margin: 40px auto;
-      background: white;
+      background: var(--card-bg);
       padding: 30px 25px;
       border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(27, 60, 149, 0.1);
+      border: 1px solid #e5e5e5;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
     }
 
     section {
@@ -57,7 +74,8 @@
     }
 
     h2 {
-      border-bottom: 2px solid #1B3C95;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--primary);
       padding-bottom: 8px;
       margin-bottom: 18px;
     }
@@ -72,7 +90,7 @@
     }
 
     a {
-      color: #1B3C95;
+      color: var(--primary);
       font-weight: 600;
       text-decoration: none;
       transition: color 0.3s ease;
@@ -80,7 +98,7 @@
 
     a:hover {
       text-decoration: underline;
-      color: #11265f;
+      color: var(--muted);
     }
   </style>
 </head>
