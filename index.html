@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Personal website</title>
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
   <style>
     :root {
       --primary: #1a1a1a;        /* Deep charcoal / near-black */
@@ -16,6 +25,23 @@
       --nav-bg: #f5f5f5;         /* Subtle light grey for nav bar */
       --hover-bg: #d4d4d4;       /* Medium-light grey on hover */
       --border: #cccccc;         /* Neutral grey border */
+    }
+
+    [data-theme="dark"] {
+      --primary: #e5e5e5;        /* Soft white for headings & links */
+      --primary-dark: #ffffff;   /* Pure white for emphasis */
+      --bg: #0f0f0f;             /* Deep near-black background */
+      --card-bg: #1a1a1a;        /* Dark charcoal for cards */
+      --text: #d4d4d4;           /* Light grey body text */
+      --muted: #999999;          /* Muted grey for secondary text */
+      --accent-bg: #161616;      /* Slightly elevated header/footer */
+      --nav-bg: #141414;         /* Dark nav bar */
+      --hover-bg: #2a2a2a;       /* Subtle hover highlight */
+      --border: #333333;         /* Dark grey border */
+    }
+
+    body, header, nav, footer, .astro-item {
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
 
     body {
@@ -58,6 +84,23 @@
     }
 
     nav a:hover {
+      background: var(--hover-bg);
+      color: var(--primary-dark);
+    }
+
+    #theme-toggle {
+      background: none;
+      border: none;
+      color: var(--primary);
+      padding: 15px 20px;
+      font-weight: bold;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    #theme-toggle:hover {
       background: var(--hover-bg);
       color: var(--primary-dark);
     }
@@ -111,7 +154,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
-      transition: transform 0.3s, box-shadow 0.3s;
+      transition: transform 0.3s, box-shadow 0.3s, background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .astro-item:hover {
@@ -124,7 +167,7 @@
       height: 200px;
       object-fit: cover;
       cursor: zoom-in;
-      border-bottom: 1px solid #e5e5e5;
+      border-bottom: 1px solid var(--border);
     }
 
     .astro-content {
@@ -185,6 +228,7 @@
   <a href="#astrophoto">Astrophotography</a>
   <a href="#resources">Resources</a>
   <a href="#about">Contact</a>
+  <button id="theme-toggle" aria-label="Toggle dark mode">Dark</button>
 </nav>
 
 <div class="container">
@@ -211,27 +255,28 @@
     </div>
     <p><a href="CV-DR.pdf" target="_blank" style="color: var(--primary); font-weight: bold;">Download Curriculum Vitae</a></p>
   </section>
-<!-- Add this section inside <div class="container"> -->
-<section id="interests">
-  <h2>Fields of Interest</h2>
-  <div class="cv-grid">
-    <div>
-      <h3>High Energy &amp; Mathematical Physics</h3>
-      <ul>
-        <li><strong>Symmetries &amp; Quantum Gravity:</strong> Lie algebras, Bondi-Metzsner-Sachs group, supersymmetry, and exceptional field theory.</li>
-        <li><strong>Gravity &amp; Geometry:</strong> Asymptotically flat spacetimes, asymptotically flat spacetimes, black holes, and modified gravity (DHOST).</li>
-        <li><strong>Formal Quantum Field Theory.</strong></li>
-      </ul>
+
+  <section id="interests">
+    <h2>Fields of Interest</h2>
+    <div class="cv-grid">
+      <div>
+        <h3>High Energy &amp; Mathematical Physics</h3>
+        <ul>
+          <li><strong>Symmetries &amp; Quantum Gravity:</strong> Lie algebras, Bondi-Metzsner-Sachs group, supersymmetry, and exceptional field theory.</li>
+          <li><strong>Gravity &amp; Geometry:</strong> Asymptotically flat spacetimes, asymptotically flat spacetimes, black holes, and modified gravity (DHOST).</li>
+          <li><strong>Formal Quantum Field Theory.</strong></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Other Topics</h3>
+        <ul>
+          <li><strong>Astrophotography &amp; Optics:</strong> Wide-field and deep-sky imaging, radioastronomy.</li>
+          <li><strong>Numerical &amp; Analytical Methods:</strong> First-principles derivations alongside numerical simulations.</li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h3>Other Topics</h3>
-      <ul>
-        <li><strong>Astrophotography &amp; Optics:</strong> Wide-field and deep-sky imaging, radioastronomy.</li>
-        <li><strong>Numerical &amp; Analytical Methods:</strong> First-principles derivations alongside numerical simulations.</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  </section>
+
   <section id="physics">
     <h2>Research & Projects</h2>
     <ul>
@@ -246,7 +291,7 @@
   <section id="astrophoto">
     <h2>Astrophotography</h2>
     <div class="astro-grid">
-      
+
       <div class="astro-item">
         <img src="orion.jpg" alt="Orion Region" class="gallery-img">
         <div class="astro-content">
@@ -254,7 +299,7 @@
           Samyang 135mm, 27m integration, Stock EOS 70D. April 2025.
         </div>
       </div>
-      
+
       <div class="astro-item">
         <img src="andro.jpg" alt="Andromeda" class="gallery-img">
         <div class="astro-content">
@@ -262,7 +307,7 @@
           Samyang 135mm, 159 x 60s (2h39m integration), Stock EOS 70D. Oct 2024.
         </div>
       </div>
-      
+
       <div class="astro-item">
         <img src="2nights-North-american.jpg" alt="North American Nebula" class="gallery-img">
         <div class="astro-content">
@@ -275,10 +320,10 @@
         <img src="recomp.jpg" alt="Recomposition" class="gallery-img">
         <div class="astro-content">
           <strong>North American Nebula</strong><br>
-          One night integration. July 2026 @ OHP with UPSaclay. Same gear as before. 
+          One night integration. July 2026 @ OHP with UPSaclay. Same gear as before.
         </div>
       </div>
-      
+
       <div class="astro-item">
         <img src="SHO.jpg" alt="SHO Palette" class="gallery-img">
         <div class="astro-content">
@@ -286,15 +331,15 @@
           Fail imaging the sadr region. July 2026 @ OHP with UPSaclay. Same gear as before.
         </div>
       </div>
-      
+
       <div class="astro-item">
         <img src="trunk_rat.jpg" alt="Elephant's Trunk" class="gallery-img">
         <div class="astro-content">
           <strong>Elephant's Trunk Nebula (Work in Progress)</strong><br>
-           July 2026 @ OHP with UPSaclay. Same gear as before.
+          July 2026 @ OHP with UPSaclay. Same gear as before.
         </div>
       </div>
-      
+
     </div>
   </section>
 
@@ -322,6 +367,7 @@
 </div>
 
 <script>
+  // Image lightbox
   const overlay = document.getElementById('img-overlay');
   const overlayImg = document.getElementById('overlay-img');
   const imgs = document.querySelectorAll('.gallery-img');
@@ -335,6 +381,29 @@
 
   overlay.addEventListener('click', () => {
     overlay.classList.remove('active');
+  });
+
+  // Theme toggle
+  const toggleBtn = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+
+  function updateButtonLabel() {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    toggleBtn.textContent = isDark ? 'Light' : 'Dark';
+  }
+
+  updateButtonLabel();
+
+  toggleBtn.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      root.removeAttribute('data-theme');
+      localStorage.setItem('theme', 'light');
+    } else {
+      root.setAttribute('data-theme', 'dark');
+      localStorage.setItem('theme', 'dark');
+    }
+    updateButtonLabel();
   });
 </script>
 
