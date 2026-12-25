@@ -2,7 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Reports | Dawoud Roger</title>
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
   <style>
     :root {
       --primary: #1a1a1a;        /* Deep charcoal / near-black */
@@ -15,6 +25,29 @@
       --table-head: #f5f5f5;     /* Subtle light grey for table header */
       --hover-bg: #f2f2f2;       /* Light grey row hover */
       --border: #cccccc;         /* Neutral grey border */
+      --border-subtle: #e5e5e5;  /* Subtle divider border */
+      --tag-bg: #e6e6e6;         /* Tag pill background */
+      --tag-text: #404040;       /* Tag pill text */
+    }
+
+    [data-theme="dark"] {
+      --primary: #e5e5e5;        /* Soft white for headings & links */
+      --primary-dark: #ffffff;   /* Pure white for emphasis */
+      --bg: #0f0f0f;             /* Deep near-black background */
+      --card-bg: #1a1a1a;        /* Dark charcoal for main card */
+      --text: #d4d4d4;           /* Light grey body text */
+      --muted: #999999;          /* Muted grey for secondary text */
+      --accent-bg: #161616;      /* Slightly elevated header */
+      --table-head: #222222;     /* Dark table header */
+      --hover-bg: #242424;       /* Subtle dark row hover */
+      --border: #333333;         /* Dark grey border */
+      --border-subtle: #2a2a2a;  /* Subtle dark divider border */
+      --tag-bg: #2e2e2e;         /* Dark tag pill background */
+      --tag-text: #d4d4d4;       /* Light tag pill text */
+    }
+
+    body, header, main, th, td, .tag {
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
 
     body {
@@ -44,13 +77,18 @@
       background: var(--card-bg);
       padding: 30px;
       border-radius: 10px;
-      border: 1px solid #e5e5e5;
+      border: 1px solid var(--border-subtle);
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
     }
 
-    .btn-back {
-      display: inline-block;
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 25px;
+    }
+
+    .btn-back {
       color: var(--primary);
       text-decoration: none;
       font-weight: 700;
@@ -62,9 +100,27 @@
       text-decoration: underline;
     }
 
+    #theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--primary);
+      padding: 6px 14px;
+      font-weight: bold;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    #theme-toggle:hover {
+      background: var(--hover-bg);
+      color: var(--primary-dark);
+    }
+
     h2 {
       color: var(--primary-dark);
-      border-bottom: 1px solid #e5e5e5;
+      border-bottom: 1px solid var(--border-subtle);
       padding-bottom: 10px;
       margin-top: 30px;
     }
@@ -88,7 +144,7 @@
 
     td {
       padding: 12px;
-      border-bottom: 1px solid #eaeaea;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     tr:hover {
@@ -111,8 +167,8 @@
       font-size: 0.75em;
       padding: 3px 8px;
       border-radius: 12px;
-      background: #e6e6e6;
-      color: #404040;
+      background: var(--tag-bg);
+      color: var(--tag-text);
       font-weight: bold;
     }
   </style>
@@ -125,10 +181,13 @@
   </header>
 
   <main>
-    <a href="index.html" class="btn-back">← Back to Main Page</a>
+    <div class="top-bar">
+      <a href="index.html" class="btn-back">← Back to Main Page</a>
+      <button id="theme-toggle" aria-label="Toggle dark mode">Dark</button>
+    </div>
 
     <section>
-      <h2>Theoretical & Computational</h2>
+      <h2>Theoretical &amp; Computational</h2>
       <table>
         <thead>
           <tr>
@@ -138,17 +197,39 @@
           </tr>
         </thead>
         <tbody>
-          
           <tr>
             <td><span class="tag">Computing</span></td>
             <td>Projet Python</td>
             <td><a href="Projet_Python.pdf" target="_blank">PDF</a></td>
           </tr>
-          
         </tbody>
       </table>
     </section>
   </main>
+
+  <script>
+    const toggleBtn = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+
+    function updateButtonLabel() {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      toggleBtn.textContent = isDark ? 'Light' : 'Dark';
+    }
+
+    updateButtonLabel();
+
+    toggleBtn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        root.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      updateButtonLabel();
+    });
+  </script>
 
 </body>
 </html>
